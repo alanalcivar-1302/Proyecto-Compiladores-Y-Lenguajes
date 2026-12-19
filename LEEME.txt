@@ -1,0 +1,18 @@
+Kit · Proyecto final · Compilador de MiniLang con Flex y Bison
+Compiladores y Lenguajes (ICCD422) · EPN · Semanas 11 a 16
+
+ESPECIFICACION.md   la referencia del proyecto: lenguaje, tipos, errores, código de tres direcciones, extensiones
+src/                el compilador. Completen lo marcado con COMPLETAR:
+                      minilang.l (Avance 1)       minilang.y (Avance 1; recuperación de errores en la Semana 15)
+                      tabla.c y generador.c (Avance 2)          optimizador.c (Semana 14)
+mvt.py              máquina virtual: ejecuta el .tac que genera su compilador
+probar.py           pruebas automáticas:   python3 probar.py avance1 | avance2 | final N
+pruebas/            1_sintaxis, 2_ejecucion, 3_errores, 4_optimizacion y grupo1 a grupo4
+ejemplos/           un programa con su .tac sin optimizar y optimizado
+
+Requisitos: Linux (o WSL), gcc, make, flex, bison y Python 3.8 o superior.
+  Ubuntu/Debian:  sudo apt install build-essential flex bison python3
+
+Primeros pasos:
+  make -C src
+  python3 probar.py avance1        (al inicio casi todo sale MAL: es lo esperado)

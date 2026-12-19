@@ -1,0 +1,10 @@
+entero ancho = 8;
+entero alto = 5;
+entero area = ancho * alto;
+entero perimetro = 2 * (ancho + alto);
+real mitad = area / 2.0;
+imprimir(area, perimetro, mitad);
+entero x = area;
+entero y = x + 0;
+entero z = y * 1;
+imprimir(z);
