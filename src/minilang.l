@@ -8,8 +8,11 @@
 #include "ast.h"
 #include "minilang.tab.h"
 #define YY_USER_ACTION yylloc.first_line = yylloc.last_line = yylineno;
+static int linea_comentario = 0;   /* línea donde empezó un comentario de bloque */
 %}
 %option noyywrap nounput noinput yylineno
+
+%x COMENTARIO
 
 DIGITO   [0-9]
 LETRA    [A-Za-z]
@@ -18,22 +21,43 @@ LETRA    [A-Za-z]
 [ \t\r\n]+                  ;                       /* espacios y saltos de línea */
 "//".*                      ;                       /* comentario hasta el fin de la línea */
 
+"/*"                        { linea_comentario = yylineno; BEGIN(COMENTARIO); }   /* comentario de bloque */
+<COMENTARIO>"*/"            { BEGIN(INITIAL); }
+<COMENTARIO>[^*\n]+         ;                       /* contenido del comentario (los \n los cuenta yylineno) */
+<COMENTARIO>"*"              ;
+<COMENTARIO>\n              ;
+<COMENTARIO><<EOF>>         { reportar("léxico", linea_comentario, "comentario sin cerrar"); BEGIN(INITIAL); yyterminate(); }
+
 "entero"                    { yylval.texto = copiar(yytext); return TIPO; }
 "real"                      { yylval.texto = copiar(yytext); return TIPO; }
 "si"                        { return SI; }
 "sino"                      { return SINO; }
-    /* COMPLETAR: los tipos cadena y logico (token TIPO); mientras, imprimir;
-       verdadero y falso (token BOOL, con su texto en yylval.texto);
-       y las palabras reservadas de las extensiones: para, hacer, segun, caso, otro, procedimiento, retornar.
-       Todas las palabras reservadas deben ir ANTES de la regla de los identificadores. */
+"cadena"                    { yylval.texto = copiar(yytext); return TIPO; }
+"logico"                    { yylval.texto = copiar(yytext); return TIPO; }
+"mientras"                  { return MIENTRAS; }
+"imprimir"                  { return IMPRIMIR; }
+"verdadero"                 { yylval.texto = copiar(yytext); return BOOL; }
+"falso"                     { yylval.texto = copiar(yytext); return BOOL; }
+"para"                      { return PARA; }
+"hacer"                     { return HACER; }
+"segun"                     { return SEGUN; }
+"caso"                      { return CASO; }
+"otro"                      { return OTRO; }
+"procedimiento"             { return PROCEDIMIENTO; }
+"retornar"                  { return RETORNAR; }
 
 {LETRA}({LETRA}|{DIGITO}|_)*  { yylval.texto = copiar(yytext); return ID; }
 {DIGITO}+("."{DIGITO}+)?    { yylval.texto = copiar(yytext); return NUM; }
-    /* COMPLETAR: cadenas entre comillas dobles en una sola línea (token CAD, con las comillas en el texto)
-       y una cadena sin cerrar:  reportar("léxico", yylineno, "cadena sin cerrar"); */
+\"[^\"\n]*\"                { yylval.texto = copiar(yytext); return CAD; }     /* cadena en una sola línea (con comillas) */
+\"[^\"\n]*                   { reportar("léxico", yylineno, "cadena sin cerrar"); }
 
-    /* COMPLETAR: los operadores de dos caracteres || && == != <= >= (tokens OR AND EQ NE LE GE)
-       y los de un carácter  - + * / % < > = ! ( ) { } ; , [ ] :   (devuelvan yytext[0]) */
+"||"                        { return OR; }
+"&&"                        { return AND; }
+"=="                        { return EQ; }
+"!="                        { return NE; }
+"<="                        { return LE; }
+">="                        { return GE; }
+[-+*/%<>=!(){};,\[\]:]      { return yytext[0]; }
 
 .                           { reportar("léxico", yylineno, "carácter no válido '%s'", yytext); }
 %%

@@ -30,7 +30,7 @@ static Nodo *bin(char *op, Nodo *a, Nodo *b) { Nodo *n = nodo(N_BINARIO, a->line
 %token SI SINO MIENTRAS IMPRIMIR PARA HACER SEGUN CASO OTRO PROCEDIMIENTO RETORNAR
 %token OR AND EQ NE LE GE
 
-%type <nodo> programa elementos elemento sentencias sentencia declaracion expr
+%type <nodo> programa elementos elemento sentencias sentencia declaracion expr imprimir lista_expr
 /* COMPLETAR: agreguen aquí los no terminales que creen (asignacion, si, mientras, imprimir, bloque, …) */
 
 /* precedencia de menor a mayor (como en C) */
@@ -55,11 +55,17 @@ sentencias  : %empty                            { $$ = NULL; }
             | sentencias sentencia              { $$ = agregar($1, $2); }
             ;
 sentencia   : declaracion
+            | imprimir                          /* E1: mínimo para que 01_lexico.ml llegue hasta la línea 3 */
             /* COMPLETAR: asignación, si (con y sin sino), mientras, imprimir y la sentencia de su extensión.
                SEMANA 15: recuperación de errores, por ejemplo  | error ';' { $$ = NULL; yyerrok; } */
             ;
 declaracion : TIPO ID ';'                       { $$ = nodo(N_DECL, @1.first_line); $$->texto = $1; $$->nombre = $2; }
             | TIPO ID '=' expr ';'              { $$ = nodo(N_DECL, @1.first_line); $$->texto = $1; $$->nombre = $2; $$->a = $4; }
+            ;
+imprimir    : IMPRIMIR '(' lista_expr ')' ';'   { $$ = nodo(N_IMPRIMIR, @1.first_line); $$->a = $3; }
+            ;
+lista_expr  : expr
+            | lista_expr ',' expr               { $$ = agregar($1, $3); }
             ;
 expr        : expr '+' expr                     { $$ = bin("+", $1, $3); }
             /* COMPLETAR: los demás operadores binarios, ! y el menos unario (%prec UMENOS), los paréntesis,
