@@ -31,3 +31,4 @@ Compiladores y Lenguajes (ICCD422) · GR2CC · 2026-B · Grupo 3
 - Repositorio privado con el kit sin cambios como primer commit; después, un commit por cada avance que funcione.
 - Cada integrante hace sus commits con su propio usuario.
 - Antes de entregar: `make -C src limpiar && make -C src` y `./src/mlc -p pruebas/3_errores/01_lexico.ml`.
+- Alan Alcivar (usuario GitHub: alanalcivar-1302)
