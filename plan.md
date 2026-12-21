@@ -7,8 +7,8 @@ Compiladores y Lenguajes (ICCD422) · GR2CC · 2026-B · Grupo 3
 | N.º | Integrante | Usuario de GitHub |
 |---|---|---|
 | 1 | Silva Espín Byron Andrés | Byron-Silva |
-| 2 | Alcivar, Alan | <usuario> |
-| 3 | Escobar, Michael | <usuario> |
+| 2 | Alcivar, Alan | alanalcivar-1302 |
+| 3 | Escobar, Michael | LeandroEscobar12 |
 | 4 | Ponce, Gabriel | <usuario> |
 
 ## 2. Responsable de cada archivo
@@ -24,11 +24,11 @@ Compiladores y Lenguajes (ICCD422) · GR2CC · 2026-B · Grupo 3
 ## 3. Extensión del grupo
 
 - Extensión: **G3 – Selección múltiple (`segun` / `caso` / `otro`)**
-- Coordina la extensión: **<nombre>**
+- Coordina la extensión: **Byron Silva**
 
 ## 4. Forma de trabajo
 
 - Repositorio privado con el kit sin cambios como primer commit; después, un commit por cada avance que funcione.
 - Cada integrante hace sus commits con su propio usuario.
 - Antes de entregar: `make -C src limpiar && make -C src` y `./src/mlc -p pruebas/3_errores/01_lexico.ml`.
-- Alan Alcivar (usuario GitHub: alanalcivar-1302)
+

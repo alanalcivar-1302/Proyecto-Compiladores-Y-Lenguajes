@@ -6,10 +6,10 @@ Grupo 3 · ICCD422 · GR2CC · 2026-B
 
 | Integrante | Actividad de la semana | Commits |
 |---|---|---|
-| Byron Silva | Creó el repositorio, subió el kit sin cambios e invitó al docente. Completó `minilang.l` (comentarios `/* */`, palabras reservadas, cadenas, operadores y errores léxicos). Hizo la captura y armó `plan.md`. | `<id>`, `<id>` |
-| Alan Alcivar | Hizo commit con su nombre en `plan.md`. Revisó `minilang.l` con los programas de `pruebas/`. Ejercicios 1 a 3 del ejemplo guiado. | `<id>` |
-| Michael Escobar | Hizo commit con su nombre en `plan.md`. Instaló flex y bison, compiló el kit y probó `make -C src`. Ejercicios 1 a 3 del ejemplo guiado. | `<id>` |
-| Gabriel Ponce | Hizo commit con su nombre en `plan.md`. Probó los errores léxicos (carácter no válido, cadena y comentario sin cerrar). Ejercicios 1 a 3 del ejemplo guiado. | `<id>` |
+| Byron Silva | Subió el kit original sin cambios. Completó `minilang.l` (comentarios `/* */`, palabras reservadas, cadenas, operadores y errores léxicos). Hizo `plan.md`, esta bitácora y la captura. Armó la entrega. | `5112e5e`, `a1fffa9` |
+| Alan Alcivar | Creó el repositorio del grupo y se agregó a `plan.md`. | `ba886f9`, `bd9b047` |
+| Michael Escobar | Corrigió el formato del encabezado de `README.md`. | `4254bfd` |
+| Gabriel Ponce | Sin participación registrada esta semana. Sin commits. | Ninguno |
 
 ## Resultado de las comprobaciones
 
