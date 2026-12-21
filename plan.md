@@ -32,3 +32,4 @@ Compiladores y Lenguajes (ICCD422) · GR2CC · 2026-B · Grupo 3
 - Cada integrante hace sus commits con su propio usuario.
 - Antes de entregar: `make -C src limpiar && make -C src` y `./src/mlc -p pruebas/3_errores/01_lexico.ml`.
 
+- Michael Escobar (usuario GitHub: LeandroEscobar12)
