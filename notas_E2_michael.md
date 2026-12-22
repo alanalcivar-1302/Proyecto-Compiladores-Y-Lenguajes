@@ -1,6 +1,7 @@
 # Notas de E2 - Michael 
 
 Parte revisada: si / sino / sino si y la extension segun en minilang.y.
+
 -Queda guardado en $$->c->a. Básicamente se crea un nodo N_BLOQUE en $$->c y ahí adentro meten el segundo si. 
 Así toda rama sino siempre tiene la misma forma (un bloque), ya sea que venga con { } o con otro si.
 
