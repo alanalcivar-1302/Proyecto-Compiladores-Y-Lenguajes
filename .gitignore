@@ -1,0 +1,6 @@
+src/*.o
+src/lex.yy.c
+src/minilang.tab.c
+src/minilang.tab.h
+src/minilang.output
+src/mlc
